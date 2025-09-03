@@ -1,0 +1,29 @@
+import 'package:flutter/material.dart';
+
+class AddCityView extends StatelessWidget{
+
+  TextEditingController controller =TextEditingController();
+  Function(String) onAddCity;
+  AddCityView({super.key, required this.onAddCity});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      //mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Expanded(
+            child: TextField(
+              controller: controller,
+              decoration: const InputDecoration(
+                hintText: "Ajouter une nouvelle ville",
+              ),
+            )
+        ),
+        IconButton(
+            onPressed: (()=>onAddCity(controller.text)),
+            icon: Icon(Icons.send,color: Theme.of(context).primaryColorDark,)
+        )
+      ],
+    );
+  }
+}
